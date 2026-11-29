@@ -26,7 +26,7 @@ export default class TicketView {
       .map(
         (ticket) => `
       <div class="ticket" data-id="${ticket.id}">
-        <div class="ticket-status ${ticket.status ? 'checked' : ''}">
+        <div class="ticket-status ${ticket.status ? 'checked' : ''}" data-action="toggle">
           ${ticket.status ? '✓' : ''}
         </div>
         <div class="ticket-name">${ticket.name}</div>

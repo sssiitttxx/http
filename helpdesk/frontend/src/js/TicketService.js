@@ -6,9 +6,9 @@ export default class TicketService {
   constructor(url = 'http://localhost:7070') {
     this.url = url;
   }
-  
+
   // получить все тикеты
-   async getAllTickets() {
+  async getAllTickets() {
     try {
       const response = await fetch(`${this.url}?method=allTickets`);
       if (!response.ok) throw new Error('Ошибка сервера');
@@ -20,27 +20,29 @@ export default class TicketService {
   }
 
   //создать тикет
-   async createTicket(data) {
+  async createTicket(data) {
     const response = await fetch(`${this.url}?method=createTicket`, {
       method: 'POST',
       headers: { 'Content-type': 'application/json' },
       body: JSON.stringify(data),
     });
-    return response;
+    if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+    return response.json;
   }
 
   //обновить (POST)
-   async updateTicket(id, data) {
+  async updateTicket(id, data) {
     const response = await fetch(`${this.url}?method=updateById&id=${id}`, {
       method: 'POST',
       headers: { 'Content-type': 'application/json' },
       body: JSON.stringify(data),
     });
-    return response;
+    if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+    return response.json;
   }
 
   // удалить GET
-   async deleteTicket(id) {
+  async deleteTicket(id) {
     const response = await fetch(`${this.url}?method=deleteById&id=${id}`);
     return response.status === 204;
   }
@@ -49,5 +51,4 @@ export default class TicketService {
     const response = await fetch(`${this.url}?method=ticketById&id=${id}`);
     return await response.json();
   }
-
 }

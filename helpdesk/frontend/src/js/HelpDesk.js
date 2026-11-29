@@ -61,9 +61,6 @@ export default class HelpDesk {
         console.error('Ошибка при сохранении:', error);
         alert('Не удалось сохранить тикет. Сервер недоступен.');
       }
-
-      this.form.close();
-      this.render();
     });
 
     this.view.container.addEventListener('click', async (e) => {
@@ -84,7 +81,11 @@ export default class HelpDesk {
         const ticket = await this.ticketService.getTicketById(id);
         this.form.open(ticket);
       }
-
+      if (action === 'toggle') {
+        const ticket = await this.ticketService.getTicketById(id);
+        await this.ticketService.updateTicket(id, { ...ticket, status: !ticket.status });
+        await this.render();
+      }
       if (!action) {
         const ticket = await this.ticketService.getTicketById(id);
         this.view.showDetails(ticketEl, ticket.description);
