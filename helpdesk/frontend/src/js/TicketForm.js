@@ -22,6 +22,8 @@ export default class TicketForm {
       this.status = false;
     }
     this.modal.classList.remove('hidden');
+
+    setTimeout(() => this.form.elements.name.focus(), 0);
   }
 
   close() {

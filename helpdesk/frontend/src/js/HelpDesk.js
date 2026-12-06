@@ -48,6 +48,10 @@ export default class HelpDesk {
     this.form.form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = this.form.getData();
+      if (!data.name.trim()) {
+        alert('Краткое описание не может быть пустым или состоять из одних лишь пробелов!');
+        return;
+      }
 
       try {
         if (data.id) {
@@ -55,8 +59,8 @@ export default class HelpDesk {
         } else {
           await this.ticketService.createTicket(data);
         }
-        this.form.close(); // Закроется только если запрос успешен
-        this.render(); // И обновит список
+        this.form.close();
+        this.render();
       } catch (error) {
         console.error('Ошибка при сохранении:', error);
         alert('Не удалось сохранить тикет. Сервер недоступен.');
